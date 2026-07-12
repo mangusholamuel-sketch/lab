@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Sebei College Tegres</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --sidebar-bg: #0f172a;
+            --sidebar-hover: #1e293b;
+            --sidebar-active: #4f46e5;
+            --accent: #4f46e5;
+            --accent-light: #6366f1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --header-h: 64px;
+        }
+
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; }
+
+        /* ── Top Header ── */
+        .admin-header {
+            height: var(--header-h);
+            background: var(--sidebar-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .admin-header .brand { display: flex; align-items: center; gap: 12px; color: white; }
+        .admin-header .brand-icon { width: 42px; height: 42px; border-radius: 50%; object-fit: contain; flex-shrink: 0; }
+        .admin-header .brand h1 { font-size: 1.1rem; font-weight: 700; }
+        .admin-header .brand span { font-size: 0.75rem; color: #94a3b8; display: block; }
+        .header-actions { display: flex; align-items: center; gap: 12px; }
+        .header-badge { background: var(--accent); color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+        .logout-btn {
+            background: rgba(239,68,68,0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(239,68,68,0.3);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .logout-btn:hover { background: rgba(239,68,68,0.3); }
+
+        /* ── Layout ── */
+        .admin-layout { display: flex; padding-top: var(--header-h); min-height: 100vh; }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            width: 240px;
+            background: var(--sidebar-bg);
+            position: fixed;
+            top: var(--header-h);
+            bottom: 0;
+            left: 0;
+            overflow-y: auto;
+            padding: 20px 12px;
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+        .sidebar-group-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #475569;
+            padding: 12px 8px 6px;
+        }
+        .sidebar-menu { list-style: none; }
+        .sidebar-menu li { margin-bottom: 2px; }
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .sidebar-menu a:hover { background: var(--sidebar-hover); color: #e2e8f0; }
+        .sidebar-menu a.active { background: var(--accent); color: white; }
+        .sidebar-menu a .menu-icon { font-size: 1rem; width: 20px; text-align: center; }
+
+        /* ── Main Content ── */
+        .main-content { margin-left: 240px; flex: 1; padding: 28px; }
+
+        /* ── Page Header ── */
+        .page-title { font-size: 1.5rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+        .page-subtitle { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 24px; }
+
+        /* ── Stat Cards ── */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 28px; }
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            transition: box-shadow 0.2s;
+        }
+        .stat-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .stat-icon { width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+        .stat-icon.blue { background: #eff6ff; }
+        .stat-icon.green { background: #f0fdf4; }
+        .stat-icon.amber { background: #fffbeb; }
+        .stat-icon.purple { background: #f5f3ff; }
+        .stat-value { font-size: 1.8rem; font-weight: 800; color: var(--text); line-height: 1; }
+        .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+        /* ── Card ── */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .card-title { font-size: 1rem; font-weight: 700; color: var(--text); }
+        .card-body { padding: 20px; }
+
+        /* ── Quick Actions ── */
+        .quick-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+        .quick-action-btn {
+            background: var(--card-bg);
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            padding: 20px 12px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+        .quick-action-btn:hover { border-color: var(--accent); color: var(--accent); background: #f5f3ff; }
+        .quick-action-btn .qa-icon { font-size: 1.6rem; display: block; margin-bottom: 8px; }
+
+        /* ── Forms ── */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: var(--bg);
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+        }
+        .form-group input[readonly] { background: #f8fafc; cursor: default; color: var(--text-muted); }
+
+        /* ── Buttons ── */
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-primary:hover { background: var(--accent-light); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(79,70,229,0.3); }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-success:hover { opacity: 0.9; }
+        .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+
+        /* ── Tables ── */
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+        thead th {
+            background: #f8fafc;
+            padding: 11px 14px;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+        }
+        tbody td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; color: var(--text); vertical-align: middle; }
+        tbody tr:hover { background: #f8fafc; }
+        tbody tr:last-child td { border-bottom: none; }
+        .empty-state { text-align: center; padding: 48px 20px; color: var(--text-muted); }
+        .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 8px; }
+
+        /* ── Badges ── */
+        .badge {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+        .badge-green { background: #d1fae5; color: #065f46; }
+        .badge-red { background: #fee2e2; color: #991b1b; }
+        .badge-amber { background: #fef3c7; color: #92400e; }
+        .badge-blue { background: #dbeafe; color: #1e40af; }
+        .badge-purple { background: #ede9fe; color: #5b21b6; }
+
+        /* ── Search ── */
+        .search-bar {
+            position: relative;
+            margin-bottom: 16px;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 10px 12px 10px 38px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: var(--bg);
+        }
+        .search-bar::before { content: '🔍'; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.85rem; }
+
+        /* ── Alert/Toast ── */
+        .alert { padding: 12px 16px; border-radius: 8px; font-size: 0.875rem; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .alert-success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; display: none; }
+        .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; display: none; }
+
+        #toast {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #1e293b;
+            color: white;
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            z-index: 9999;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            max-width: 340px;
+        }
+        #toast.show { transform: translateY(0); opacity: 1; }
+        #toast.success { border-left: 4px solid var(--success); }
+        #toast.error { border-left: 4px solid var(--danger); }
+
+        /* ── Sections ── */
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+
+        /* ── Loader ── */
+        .loader { text-align: center; padding: 40px; color: var(--text-muted); }
+        .spinner { display: inline-block; width: 24px; height: 24px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── Connection banner ── */
+        .conn-banner {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: #f0fdf4;
+            border: 1px solid #a7f3d0;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: #065f46;
+            margin-bottom: 20px;
+        }
+        .conn-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .sidebar { width: 200px; }
+            .main-content { margin-left: 200px; padding: 16px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 540px) {
+            .sidebar { transform: translateX(-100%); position: fixed; z-index: 50; transition: transform 0.3s; }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; }
+        }
+
+        /* ── Loading Splash ─────────────────────────────────── */
+        #splash {
+            position: fixed; inset: 0;
+            background: #0f172a;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.55s ease, visibility 0.55s ease;
+        }
+        #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .splash-inner { text-align: center; }
+        .splash-logo {
+            width: 150px; height: 150px;
+            object-fit: contain; border-radius: 50%;
+            animation: splashPulse 1.6s ease-in-out infinite;
+            filter: drop-shadow(0 0 28px rgba(102,126,234,0.75));
+            margin-bottom: 24px;
+        }
+        @keyframes splashPulse {
+            0%, 100% { transform: scale(1); }
+            50%       { transform: scale(1.07); }
+        }
+        .splash-title { color: #fff; font-size: 1.55rem; font-weight: 800; margin-bottom: 4px; }
+        .splash-sub   { color: #94a3b8; font-size: 0.875rem; margin-bottom: 28px; }
+        .splash-bar   { width: 200px; height: 4px; background: #1e293b; border-radius: 4px; margin: 0 auto; overflow: hidden; }
+        .splash-fill  {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+            animation: splashLoad 1.3s ease-in-out infinite;
+        }
+        @keyframes splashLoad {
+            0%   { width: 0%;  margin-left: 0%; }
+            50%  { width: 70%; margin-left: 15%; }
+            100% { width: 0%;  margin-left: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Splash -->
+    <div id="splash">
+        <div class="splash-inner">
+            <img src="logo.png" alt="Sebei College Tegres" class="splash-logo">
+            <div class="splash-title">Sebei College Tegres</div>
+            <div class="splash-sub">Loading admin portal…</div>
+            <div class="splash-bar"><div class="splash-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- Top Header -->
+    <header class="admin-header">
+        <div class="brand">
+            <img src="logo.png" alt="Sebei College Tegres" class="brand-icon">
+            <div>
+                <h1>Sebei College Tegres</h1>
+                <span>Administration Portal</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <span class="header-badge">Admin</span>
+            <button class="logout-btn" onclick="logout()">⏻ Logout</button>
+        </div>
+    </header>
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <p class="sidebar-group-label">Overview</p>
+            <ul class="sidebar-menu">
+                <li><a href="#" onclick="showSection('dashboard', this)" class="active"><span class="menu-icon">📊</span> Dashboard</a></li>
+            </ul>
+
+            <p class="sidebar-group-label">Students</p>
+            <ul class="sidebar-menu">
+                <li><a href="#" onclick="showSection('register-student', this)"><span class="menu-icon">➕</span> Register Student</a></li>
+                <li><a href="#" onclick="showSection('students', this)"><span class="menu-icon">👨‍🎓</span> Student Registry</a></li>
+                <li><a href="#" onclick="showSection('attendance', this)"><span class="menu-icon">📋</span> Attendance</a></li>
+                <li><a href="#" onclick="showSection('grades', this)"><span class="menu-icon">📈</span> Report Cards</a></li>
+            </ul>
+
+            <p class="sidebar-group-label">Finance</p>
+            <ul class="sidebar-menu">
+                <li><a href="#" onclick="showSection('fees', this)"><span class="menu-icon">💳</span> Fees Ledger</a></li>
+            </ul>
+
+            <p class="sidebar-group-label">Admin</p>
+            <ul class="sidebar-menu">
+                <li><a href="#" onclick="showSection('staff', this)"><span class="menu-icon">👨‍🏫</span> Staff Registry</a></li>
+                <li><a href="#" onclick="showSection('announcements', this)"><span class="menu-icon">📢</span> Announcements</a></li>
+                <li><a href="#" onclick="showSection('gallery', this)"><span class="menu-icon">🖼️</span> Photo Gallery</a></li>
+                <li><a href="#" onclick="showSection('settings', this)"><span class="menu-icon">⚙️</span> Settings</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- ── Dashboard ── -->
+            <div id="dashboard" class="content-section active">
+                <p class="page-title">Dashboard Overview</p>
+                <p class="page-subtitle">Real-time institutional metrics from Supabase database</p>
+
+                <div class="conn-banner">
+                    <div class="conn-dot"></div>
+                    Connected to Supabase PostgreSQL · <strong id="connUrl">wsodlskrblifqdkvfvjr.supabase.co</strong>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">👨‍🎓</div>
+                        <div>
+                            <div class="stat-value" id="totalStudents">—</div>
+                            <div class="stat-label">Total Students</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">👨‍🏫</div>
+                        <div>
+                            <div class="stat-value" id="totalStaff">—</div>
+                            <div class="stat-label">Staff Members</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon amber">💰</div>
+                        <div>
+                            <div class="stat-value" id="totalFees">—</div>
+                            <div class="stat-label">Fees Projected (UGX)</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">📋</div>
+                        <div>
+                            <div class="stat-value" id="totalAttendance">—</div>
+                            <div class="stat-label">Attendance Records</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><span class="card-title">⚡ Quick Actions</span></div>
+                    <div class="card-body">
+                        <div class="quick-actions">
+                            <button class="quick-action-btn" onclick="showSection('register-student', null)">
+                                <span class="qa-icon">➕</span> Register Student
+                            </button>
+                            <button class="quick-action-btn" onclick="showSection('fees', null)">
+                                <span class="qa-icon">💳</span> Record Fee
+                            </button>
+                            <button class="quick-action-btn" onclick="showSection('attendance', null)">
+                                <span class="qa-icon">📋</span> Mark Attendance
+                            </button>
+                            <button class="quick-action-btn" onclick="showSection('announcements', null)">
+                                <span class="qa-icon">📢</span> Post Announcement
+                            </button>
+                            <button class="quick-action-btn" onclick="showSection('grades', null)">
+                                <span class="qa-icon">📈</span> Record Grades
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Register Student ── -->
+            <div id="register-student" class="content-section">
+                <p class="page-title">Register New Student</p>
+                <p class="page-subtitle">Create a student account and provision database records</p>
+
+                <div class="card">
+                    <div class="card-header"><span class="card-title">Student Details</span></div>
+                    <div class="card-body">
+                        <div id="regSuccess" class="alert alert-success">✅ Student registered successfully.</div>
+                        <div id="regError" class="alert alert-error">❌ <span id="regErrorMsg"></span></div>
+                        <form onsubmit="registerStudent(event)">
+                            <div class="form-grid" style="margin-bottom:16px;">
+                                <div class="form-group">
+                                    <label>Full Name *</label>
+                                    <input type="text" id="fullName" placeholder="e.g. Okello John" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Student Reg. Number *</label>
+                                    <input type="text" id="studentNumber" placeholder="e.g. SCT/2026/042" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address *</label>
+                                    <input type="email" id="email" placeholder="student@sebei.edu" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="tel" id="phone" placeholder="+256 700 000000">
+                                </div>
+                                <div class="form-group">
+                                    <label>Date of Birth *</label>
+                                    <input type="date" id="dob" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Class Level *</label>
+                                    <select id="classLevel" required>
+                                        <option value="">Select Class</option>
+                                        <option value="S1">Senior 1 (S1)</option>
+                                        <option value="S2">Senior 2 (S2)</option>
+                                        <option value="S3">Senior 3 (S3)</option>
+                                        <option value="S4">Senior 4 (S4)</option>
+                                        <option value="S5">Senior 5 (S5)</option>
+                                        <option value="S6">Senior 6 (S6)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="regBtn">✓ Provision Student Account</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Student Registry ── -->
+            <div id="students" class="content-section">
+                <p class="page-title">Student Registry</p>
+                <p class="page-subtitle">All registered students in the database</p>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Students</span>
+                        <button class="btn btn-primary btn-sm" onclick="renderStudents()">↻ Refresh</button>
+                    </div>
+                    <div class="card-body" style="padding:0;">
+                        <div style="padding:16px 20px;">
+                            <div class="search-bar">
+                                <input type="text" id="searchStudent" placeholder="Search by name or reg number…" oninput="renderStudents()">
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Name</th>
+                                        <th>Reg Number</th>
+                                        <th>Class</th>
+                                        <th>Enrolled</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="studentsTableBody">
+                                    <tr><td colspan="6"><div class="loader"><div class="spinner"></div></div></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Fees ── -->
+            <div id="fees" class="content-section">
+                <p class="page-title">School Fees Ledger</p>
+                <p class="page-subtitle">Record and track student fee payments</p>
+
+                <div class="card" style="margin-bottom:20px;">
+                    <div class="card-header"><span class="card-title">New Fee Entry</span></div>
+                    <div class="card-body">
+                        <form onsubmit="updateFees(event)">
+                            <div class="form-grid" style="margin-bottom:16px;">
+                                <div class="form-group">
+                                    <label>Student *</label>
+                                    <select id="feeStudentId" required>
+                                        <option value="">Loading students…</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Term *</label>
+                                    <select id="feeTerm" required>
+                                        <option value="Term 1 2026">Term 1 2026</option>
+                                        <option value="Term 2 2026">Term 2 2026</option>
+                                        <option value="Term 3 2026">Term 3 2026</option>
+                                        <option value="Term 1 2027">Term 1 2027</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Amount Due (UGX) *</label>
+                                    <input type="number" id="amountDue" required min="0" placeholder="e.g. 850000">
+                                </div>
+                                <div class="form-group">
+                                    <label>Amount Paid (UGX)</label>
+                                    <input type="number" id="amountPaid" value="0" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label>Due Date *</label>
+                                    <input type="date" id="dueDate" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">✓ Save Fee Record</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Fee Records</span>
+                        <button class="btn btn-primary btn-sm" onclick="renderFees()">↻ Refresh</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Student</th><th>Term</th><th>Due (UGX)</th><th>Paid (UGX)</th><th>Balance</th><th>Status</th></tr>
+                            </thead>
+                            <tbody id="feeTableBody">
+                                <tr><td colspan="6"><div class="loader"><div class="spinner"></div></div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Staff ── -->
+            <div id="staff" class="content-section">
+                <p class="page-title">Staff Registry</p>
+                <p class="page-subtitle">All staff accounts from the database</p>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Staff Members</span>
+                        <button class="btn btn-primary btn-sm" onclick="renderStaff()">↻ Refresh</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>#</th><th>Name</th><th>Role</th><th>Status</th></tr>
+                            </thead>
+                            <tbody id="staffTableBody">
+                                <tr><td colspan="4"><div class="loader"><div class="spinner"></div></div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Attendance ── -->
+            <div id="attendance" class="content-section">
+                <p class="page-title">Attendance</p>
+                <p class="page-subtitle">Mark and review daily student attendance</p>
+
+                <div class="card" style="margin-bottom:20px;">
+                    <div class="card-header"><span class="card-title">Mark Attendance</span></div>
+                    <div class="card-body">
+                        <form onsubmit="recordAttendance(event)">
+                            <div class="form-grid" style="margin-bottom:16px;">
+                                <div class="form-group">
+                                    <label>Student *</label>
+                                    <select id="attStudentId" required>
+                                        <option value="">Loading students…</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Date *</label>
+                                    <input type="date" id="attDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Status *</label>
+                                    <select id="attStatus" required>
+                                        <option value="present">✅ Present</option>
+                                        <option value="absent">❌ Absent</option>
+                                        <option value="tardy">⏰ Tardy / Late</option>
+                                        <option value="excused">📄 Excused</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">✓ Save Record</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Attendance Log</span>
+                        <button class="btn btn-primary btn-sm" onclick="renderAttendance()">↻ Refresh</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>#</th><th>Student</th><th>Reg No.</th><th>Date</th><th>Status</th></tr>
+                            </thead>
+                            <tbody id="attendanceTableBody">
+                                <tr><td colspan="5"><div class="loader"><div class="spinner"></div></div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Grades ── -->
+            <div id="grades" class="content-section">
+                <p class="page-title">Report Cards (CBC)</p>
+                <p class="page-subtitle">Uganda National Curriculum — Continuous Assessment + End of Term</p>
+
+                <div class="card" style="margin-bottom:20px;">
+                    <div class="card-header"><span class="card-title">Record Student Marks</span></div>
+                    <div class="card-body">
+                        <form onsubmit="recordGrade(event)">
+                            <div class="form-grid" style="margin-bottom:16px;">
+                                <div class="form-group">
+                                    <label>Student *</label>
+                                    <select id="gradeStudentId" required>
+                                        <option value="">Loading students…</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Subject *</label>
+                                    <select id="gradeSubjectId" required>
+                                        <option value="">Loading subjects…</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Term *</label>
+                                    <select id="gradeTerm" required>
+                                        <option value="Term 1">Term 1</option>
+                                        <option value="Term 2">Term 2</option>
+                                        <option value="Term 3">Term 3</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Academic Year *</label>
+                                    <input type="number" id="gradeYear" value="2026" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>CA Score (max 20) *</label>
+                                    <input type="number" id="gradeCA" step="0.1" max="20" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Exam Score (max 80) *</label>
+                                    <input type="number" id="gradeExam" step="0.1" max="80" min="0" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">✓ Compile Report Card</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Saved Report Cards</span>
+                        <button class="btn btn-primary btn-sm" onclick="renderGrades()">↻ Refresh</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Student</th><th>Subject</th><th>Term</th><th>CA /20</th><th>Exam /80</th><th>Total</th><th>Grade</th><th>Result</th></tr>
+                            </thead>
+                            <tbody id="gradesTableBody">
+                                <tr><td colspan="7"><div class="loader"><div class="spinner"></div></div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Announcements ── -->
+            <div id="announcements" class="content-section">
+                <p class="page-title">Announcements</p>
+                <p class="page-subtitle">Broadcast notices to students, parents, or staff</p>
+
+                <div class="card" style="margin-bottom:20px;">
+                    <div class="card-header"><span class="card-title">Post New Announcement</span></div>
+                    <div class="card-body">
+                        <form onsubmit="postAnnouncement(event)">
+                            <div class="form-group" style="margin-bottom:14px;">
+                                <label>Title *</label>
+                                <input type="text" id="annTitle" required placeholder="Announcement title">
+                            </div>
+                            <div class="form-group" style="margin-bottom:14px;">
+                                <label>Message *</label>
+                                <textarea id="annMessage" rows="4" required placeholder="Write the announcement content…"></textarea>
+                            </div>
+                            <div class="form-group" style="margin-bottom:16px;">
+                                <label>Target Audience *</label>
+                                <select id="annAudience" required>
+                                    <option value="all">📢 All Users</option>
+                                    <option value="students">👨‍🎓 Students Only</option>
+                                    <option value="parents">👨‍👩‍👧 Parents Only</option>
+                                    <option value="staff">👨‍🏫 Staff Only</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">📢 Broadcast Announcement</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Posted Announcements</span>
+                        <button class="btn btn-primary btn-sm" onclick="renderAnnouncements()">↻ Refresh</button>
+                    </div>
+                    <div class="card-body" id="announcementsList">
+                        <div class="loader"><div class="spinner"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Gallery ── -->
+            <div id="gallery" class="content-section">
+                <p class="page-title">Photo Gallery</p>
+                <p class="page-subtitle">Upload and manage photos shown on the About Us page</p>
+
+                <div class="card" style="margin-bottom:20px;">
+                    <div class="card-header"><span class="card-title">Upload New Photo</span></div>
+                    <div class="card-body">
+                        <form id="uploadForm" onsubmit="uploadPhoto(event)">
+                            <div class="form-grid" style="margin-bottom:16px;">
+                                <div class="form-group" style="grid-column:1/-1;">
+                                    <label>Photo *</label>
+                                    <input type="file" id="photoFile" accept="image/jpeg,image/png,image/gif,image/webp" required
+                                           style="padding:8px;border:1px solid var(--border);border-radius:6px;width:100%;background:var(--bg);color:var(--text);">
+                                    <small style="color:var(--text-muted);">JPG, PNG, GIF or WebP — max 8 MB</small>
+                                </div>
+                                <div class="form-group" style="grid-column:1/-1;">
+                                    <label>Caption</label>
+                                    <input type="text" id="photoCaption" placeholder="Brief description (optional)" maxlength="200">
+                                </div>
+                            </div>
+                            <div id="uploadProgress" style="display:none;margin-bottom:12px;">
+                                <div style="height:6px;background:#e2e8f0;border-radius:4px;overflow:hidden;">
+                                    <div id="uploadBar" style="height:100%;background:linear-gradient(90deg,#667eea,#764ba2);width:0%;transition:width 0.3s;"></div>
+                                </div>
+                                <small id="uploadStatus" style="color:var(--text-muted);">Uploading…</small>
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="uploadBtn">📤 Upload Photo</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Gallery Photos</span>
+                        <button class="btn btn-primary btn-sm" onclick="renderGallery()">↻ Refresh</button>
+                    </div>
+                    <div class="card-body">
+                        <div id="adminGalleryGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Settings ── -->
+            <div id="settings" class="content-section">
+                <p class="page-title">System Settings</p>
+                <p class="page-subtitle">Database and configuration overview</p>
+
+                <div class="card">
+                    <div class="card-header"><span class="card-title">Database Configuration</span></div>
+                    <div class="card-body">
+                        <div class="form-group" style="margin-bottom:14px;">
+                            <label>Database Provider</label>
+                            <input type="text" value="Supabase (PostgreSQL)" readonly>
+                        </div>
+                        <div class="form-group" style="margin-bottom:14px;">
+                            <label>Project URL</label>
+                            <input type="text" value="https://wsodlskrblifqdkvfvjr.supabase.co" readonly>
+                        </div>
+                        <div class="form-group" style="margin-bottom:14px;">
+                            <label>Connection Status</label>
+                            <input type="text" id="connStatus" value="Checking…" readonly>
+                        </div>
+                        <div class="form-group" style="margin-bottom:14px;">
+                            <label>Institution</label>
+                            <input type="text" value="Sebei College Tegres, Kapchorwa, Uganda" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Admin Version</label>
+                            <input type="text" value="v2.0 — July 2026" readonly>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast"></div>
+
+    <script>
+        // ── API client (replaces Supabase) ──────────────────────────────────
+        function getToken() { return sessionStorage.getItem('adminToken') || ''; }
+
+        async function apiFetch(method, path, body) {
+            const opts = {
+                method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${getToken()}`
+                }
+            };
+            if (body !== undefined) opts.body = JSON.stringify(body);
+            const res = await fetch(path, opts);
+            const json = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+            return json;
+        }
+
+        const api = {
+            get:    (path)       => apiFetch('GET',    path),
+            post:   (path, body) => apiFetch('POST',   path, body),
+            patch:  (path, body) => apiFetch('PATCH',  path, body),
+            delete: (path)       => apiFetch('DELETE', path),
+        };
+
+        function hideSplash() {
+            const el = document.getElementById('splash');
+            if (el) el.classList.add('hidden');
+        }
+
+        // ── Toast ──────────────────────────────────────────────────────────
+        function toast(msg, type = 'success') {
+            const el = document.getElementById('toast');
+            el.textContent = (type === 'success' ? '✅ ' : '❌ ') + msg;
+            el.className = 'show ' + type;
+            setTimeout(() => { el.className = ''; }, 4000);
+        }
+
+        // ── Section Navigation ─────────────────────────────────────────────
+        function showSection(id, linkEl) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));
+            if (linkEl) linkEl.classList.add('active');
+            if (id === 'dashboard')    updateDashboard();
+            if (id === 'students')     renderStudents();
+            if (id === 'fees')         { populateStudentSelects(); renderFees(); }
+            if (id === 'staff')        renderStaff();
+            if (id === 'attendance')   { populateStudentSelects(); renderAttendance(); }
+            if (id === 'grades')       { populateStudentSelects(); populateSubjectSelect(); renderGrades(); }
+            if (id === 'announcements') renderAnnouncements();
+            if (id === 'gallery')      renderGallery();
+            if (id === 'settings')     checkConnection();
+        }
+
+        // ── Auth Gate ─────────────────────────────────────────────────────
+        function checkAdminAuth() {
+            const role = sessionStorage.getItem('userType');
+            if (sessionStorage.getItem('isLoggedIn') !== 'true' || !['admin', 'staff'].includes(role)) {
+                window.location.href = 'portal-login.html';
+            }
+        }
+
+        // ── Populate student dropdowns ────────────────────────────────────
+        let _students = [];
+        async function populateStudentSelects() {
+            if (_students.length === 0) {
+                try { _students = await api.get('/api/students'); } catch { return; }
+            }
+            const opts = '<option value="">— Select student —</option>' +
+                _students.map(s => `<option value="${s.id}">${s.full_name} (${s.student_number})</option>`).join('');
+            ['feeStudentId', 'attStudentId', 'gradeStudentId'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = opts;
+            });
+        }
+
+        let _subjects = [];
+        async function populateSubjectSelect() {
+            if (_subjects.length === 0) {
+                try { _subjects = await api.get('/api/subjects'); } catch { return; }
+            }
+            const el = document.getElementById('gradeSubjectId');
+            if (!el) return;
+            el.innerHTML = '<option value="">— Select subject —</option>' +
+                _subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+        }
+
+        // ── Dashboard ─────────────────────────────────────────────────────
+        async function updateDashboard() {
+            try {
+                const stats = await api.get('/api/dashboard/stats');
+                document.getElementById('totalStudents').textContent  = stats.students;
+                document.getElementById('totalStaff').textContent     = stats.staff;
+                document.getElementById('totalFees').textContent      =
+                    (stats.fees_total / 1_000_000).toFixed(1) + 'M';
+                document.getElementById('totalAttendance').textContent = stats.attendance;
+            } catch (e) { console.error('Dashboard error:', e.message); }
+        }
+
+        // ── Register Student ───────────────────────────────────────────────
+        async function registerStudent(event) {
+            event.preventDefault();
+            const btn = document.getElementById('regBtn');
+            btn.disabled = true; btn.textContent = '⏳ Provisioning…';
+            document.getElementById('regSuccess').style.display = 'none';
+            document.getElementById('regError').style.display   = 'none';
+            try {
+                await api.post('/api/students', {
+                    full_name:      document.getElementById('fullName').value,
+                    student_number: document.getElementById('studentNumber').value,
+                    email:          document.getElementById('email').value,
+                    phone:          document.getElementById('phone').value,
+                    date_of_birth:  document.getElementById('dob').value,
+                    class_level:    document.getElementById('classLevel').value,
+                });
+                document.getElementById('regSuccess').style.display = 'flex';
+                event.target.reset();
+                _students = [];          // invalidate cache
+                toast(`Student registered successfully!`);
+                updateDashboard();
+            } catch (err) {
+                document.getElementById('regError').style.display = 'flex';
+                document.getElementById('regErrorMsg').textContent = err.message;
+                toast(err.message, 'error');
+            } finally {
+                btn.disabled = false; btn.textContent = '✓ Provision Student Account';
+            }
+        }
+
+        // ── Student Registry ───────────────────────────────────────────────
+        async function renderStudents() {
+            const tbody  = document.getElementById('studentsTableBody');
+            const search = document.getElementById('searchStudent')?.value || '';
+            tbody.innerHTML = '<tr><td colspan="6"><div class="loader"><div class="spinner"></div></div></td></tr>';
+            try {
+                const students = await api.get(`/api/students${search ? '?search=' + encodeURIComponent(search) : ''}`);
+                if (!students.length) {
+                    tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">📭</div>No students found</div></td></tr>';
+                    return;
+                }
+                tbody.innerHTML = students.map((s, i) => `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td><strong>${s.full_name || '—'}</strong></td>
+                        <td><code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;">${s.student_number}</code></td>
+                        <td><span class="badge badge-purple">${s.class_level || '—'}</span></td>
+                        <td>${s.created_at ? new Date(s.created_at).toLocaleDateString() : '—'}</td>
+                        <td><span class="badge badge-green">Active</span></td>
+                    </tr>`).join('');
+            } catch (e) {
+                tbody.innerHTML = `<tr><td colspan="6" style="color:var(--danger);padding:20px;">Error: ${e.message}</td></tr>`;
+            }
+        }
+
+        // ── Fees ──────────────────────────────────────────────────────────
+        async function updateFees(event) {
+            event.preventDefault();
+            try {
+                await api.post('/api/fees', {
+                    student_id:  parseInt(document.getElementById('feeStudentId').value),
+                    term:        document.getElementById('feeTerm').value,
+                    amount_due:  parseFloat(document.getElementById('amountDue').value),
+                    amount_paid: parseFloat(document.getElementById('amountPaid').value || 0),
+                    due_date:    document.getElementById('dueDate').value,
+                });
+                toast('Fee record saved!');
+                event.target.reset();
+                renderFees();
+                updateDashboard();
+            } catch (e) { toast(e.message, 'error'); }
+        }
+
+        async function renderFees() {
+            const tbody = document.getElementById('feeTableBody');
+            tbody.innerHTML = '<tr><td colspan="6"><div class="loader"><div class="spinner"></div></div></td></tr>';
+            try {
+                const fees = await api.get('/api/fees');
+                if (!fees.length) {
+                    tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">📭</div>No fee records</div></td></tr>';
+                    return;
+                }
+                tbody.innerHTML = fees.map(f => {
+                    const due  = parseFloat(f.amount_due  || 0);
+                    const paid = parseFloat(f.amount_paid || 0);
+                    const bal  = due - paid;
+                    const cls  = bal <= 0 ? 'badge-green' : paid > 0 ? 'badge-amber' : 'badge-red';
+                    const lbl  = bal <= 0 ? 'Paid' : paid > 0 ? 'Partial' : 'Unpaid';
+                    return `<tr>
+                        <td><strong>${f.full_name || '—'}</strong><br>
+                            <small style="color:var(--text-muted)">${f.student_number}</small></td>
+                        <td>${f.term}</td>
+                        <td>${due.toLocaleString()}</td>
+                        <td>${paid.toLocaleString()}</td>
+                        <td style="font-weight:700;color:${bal > 0 ? 'var(--danger)' : 'var(--success)'}">
+                            ${bal.toLocaleString()}</td>
+                        <td><span class="badge ${cls}">${lbl}</span></td>
+                    </tr>`;
+                }).join('');
+            } catch (e) {
+                tbody.innerHTML = `<tr><td colspan="6" style="color:var(--danger);padding:20px;">Error: ${e.message}</td></tr>`;
+            }
+        }
+
+        // ── Staff ─────────────────────────────────────────────────────────
+        async function renderStaff() {
+            const tbody = document.getElementById('staffTableBody');
+            tbody.innerHTML = '<tr><td colspan="4"><div class="loader"><div class="spinner"></div></div></td></tr>';
+            try {
+                const staff = await api.get('/api/staff');
+                if (!staff.length) {
+                    tbody.innerHTML = '<tr><td colspan="4"><div class="empty-state"><div class="empty-icon">📭</div>No staff found</div></td></tr>';
+                    return;
+                }
+                tbody.innerHTML = staff.map((s, i) => `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td><strong>${s.full_name || '—'}</strong><br>
+                            <small style="color:var(--text-muted)">${s.email}</small></td>
+                        <td><span class="badge badge-blue">${s.role.toUpperCase()}</span></td>
+                        <td><span class="badge badge-green">Active</span></td>
+                    </tr>`).join('');
+            } catch (e) {
+                tbody.innerHTML = `<tr><td colspan="4" style="color:var(--danger);padding:20px;">Error: ${e.message}</td></tr>`;
+            }
+        }
+
+        // ── Attendance ────────────────────────────────────────────────────
+        async function recordAttendance(event) {
+            event.preventDefault();
+            try {
+                await api.post('/api/attendance', {
+                    student_id: parseInt(document.getElementById('attStudentId').value),
+                    date:       document.getElementById('attDate').value,
+                    status:     document.getElementById('attStatus').value,
+                });
+                toast('Attendance recorded!');
+                event.target.reset();
+                renderAttendance();
+                updateDashboard();
+            } catch (e) { toast(e.message, 'error'); }
+        }
+
+        async function renderAttendance() {
+            const tbody = document.getElementById('attendanceTableBody');
+            tbody.innerHTML = '<tr><td colspan="5"><div class="loader"><div class="spinner"></div></div></td></tr>';
+            try {
+                const att = await api.get('/api/attendance');
+                if (!att.length) {
+                    tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><div class="empty-icon">📭</div>No records yet</div></td></tr>';
+                    return;
+                }
+                const bm = { present:'badge-green', absent:'badge-red', tardy:'badge-amber', excused:'badge-blue' };
+                tbody.innerHTML = att.map((a, i) => `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td><strong>${a.full_name || '—'}</strong></td>
+                        <td>${a.student_number || '—'}</td>
+                        <td>${a.date}</td>
+                        <td><span class="badge ${bm[a.status] || 'badge-blue'}">${a.status.toUpperCase()}</span></td>
+                    </tr>`).join('');
+            } catch (e) {
+                tbody.innerHTML = `<tr><td colspan="5" style="color:var(--danger);padding:20px;">Error: ${e.message}</td></tr>`;
+            }
+        }
+
+        // ── Grades ────────────────────────────────────────────────────────
+        async function recordGrade(event) {
+            event.preventDefault();
+            try {
+                const result = await api.post('/api/report-cards', {
+                    student_id:   parseInt(document.getElementById('gradeStudentId').value),
+                    subject_id:   parseInt(document.getElementById('gradeSubjectId').value),
+                    term:         document.getElementById('gradeTerm').value,
+                    academic_year: parseInt(document.getElementById('gradeYear').value),
+                    ca_score:     parseFloat(document.getElementById('gradeCA').value),
+                    exam_score:   parseFloat(document.getElementById('gradeExam').value),
+                });
+                toast(`Report card saved — Grade: ${result.grade} (${result.total}/100)`);
+                event.target.reset();
+                renderGrades();
+            } catch (e) { toast(e.message, 'error'); }
+        }
+
+        async function renderGrades() {
+            const tbody = document.getElementById('gradesTableBody');
+            tbody.innerHTML = '<tr><td colspan="8"><div class="loader"><div class="spinner"></div></div></td></tr>';
+            try {
+                const cards = await api.get('/api/report-cards');
+                if (!cards.length) {
+                    tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><div class="empty-icon">📭</div>No report cards yet</div></td></tr>';
+                    return;
+                }
+                const gc = { D:'badge-green', C:'badge-blue', P:'badge-amber', F:'badge-red' };
+                tbody.innerHTML = cards.map(rc => {
+                    const cls = gc[(rc.letter_grade||'F')[0]] || 'badge-blue';
+                    return `<tr>
+                        <td><strong>${rc.full_name || '—'}</strong></td>
+                        <td>${rc.subject_name || '—'}</td>
+                        <td>${rc.term} ${rc.academic_year}</td>
+                        <td>${rc.ca_score ?? '—'}</td>
+                        <td>${rc.exam_score ?? '—'}</td>
+                        <td><strong>${rc.total_score ?? '—'}</strong></td>
+                        <td><span class="badge ${cls}">${rc.letter_grade || '—'}</span></td>
+                        <td style="font-size:0.8rem;color:var(--text-muted)">${rc.descriptor || '—'}</td>
+                    </tr>`;
+                }).join('');
+            } catch (e) {
+                tbody.innerHTML = `<tr><td colspan="8" style="color:var(--danger);padding:20px;">Error: ${e.message}</td></tr>`;
+            }
+        }
+
+        // ── Announcements ─────────────────────────────────────────────────
+        async function postAnnouncement(event) {
+            event.preventDefault();
+            try {
+                await api.post('/api/announcements', {
+                    title:           document.getElementById('annTitle').value,
+                    content:         document.getElementById('annMessage').value,
+                    target_audience: document.getElementById('annAudience').value,
+                });
+                toast('Announcement posted!');
+                event.target.reset();
+                renderAnnouncements();
+            } catch (e) { toast(e.message, 'error'); }
+        }
+
+        async function renderAnnouncements() {
+            const container = document.getElementById('announcementsList');
+            container.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
+            try {
+                const list = await api.get('/api/announcements');
+                if (!list.length) {
+                    container.innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div>No announcements yet</div>';
+                    return;
+                }
+                container.innerHTML = list.map(a => `
+                    <div style="border:1px solid var(--border);border-left:4px solid var(--accent);
+                                border-radius:8px;padding:14px 16px;margin-bottom:10px;background:var(--bg);">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                            <strong>${a.title}</strong>
+                            <div style="display:flex;gap:8px;align-items:center;">
+                                <span class="badge badge-purple">${(a.target_audience||'all').toUpperCase()}</span>
+                                <button onclick="deleteAnnouncement(${a.id}, this)"
+                                    style="background:none;border:none;cursor:pointer;color:#ef4444;font-size:0.8rem;">🗑 Delete</button>
+                            </div>
+                        </div>
+                        <p style="color:var(--text-muted);font-size:0.875rem;">${a.content}</p>
+                        <small style="color:#94a3b8;">
+                            ${a.author ? 'Posted by ' + a.author + ' · ' : ''}
+                            ${new Date(a.created_at).toLocaleString()}
+                        </small>
+                    </div>`).join('');
+            } catch (e) { container.innerHTML = `<div style="color:var(--danger);padding:20px;">Error: ${e.message}</div>`; }
+        }
+
+        // ── Gallery ──────────────────────────────────────────────────────────
+        async function uploadPhoto(event) {
+            event.preventDefault();
+            const file    = document.getElementById('photoFile').files[0];
+            const caption = document.getElementById('photoCaption').value.trim();
+            const btn     = document.getElementById('uploadBtn');
+            const bar     = document.getElementById('uploadBar');
+            const status  = document.getElementById('uploadStatus');
+            const prog    = document.getElementById('uploadProgress');
+
+            if (!file) { toast('Please choose a file', 'error'); return; }
+
+            const form = new FormData();
+            form.append('photo', file);
+            if (caption) form.append('caption', caption);
+
+            btn.disabled = true;
+            prog.style.display = 'block';
+            bar.style.width = '30%';
+            status.textContent = 'Uploading…';
+
+            try {
+                const res  = await fetch('/api/gallery', {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${getToken()}` },
+                    body: form
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+                bar.style.width = '100%';
+                status.textContent = 'Done!';
+                setTimeout(() => { prog.style.display = 'none'; bar.style.width = '0%'; }, 1000);
+                toast('Photo uploaded successfully!');
+                document.getElementById('uploadForm').reset();
+                renderGallery();
+            } catch (e) {
+                toast(e.message, 'error');
+                prog.style.display = 'none';
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function renderGallery() {
+            const grid = document.getElementById('adminGalleryGrid');
+            grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;"><div class="spinner" style="margin:0 auto;"></div></div>';
+            try {
+                const photos = await api.get('/api/gallery');
+                if (!photos.length) {
+                    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted);"><span style="font-size:2.5rem;display:block;margin-bottom:10px;">📷</span>No photos uploaded yet</div>';
+                    return;
+                }
+                grid.innerHTML = photos.map(p => `
+                    <div style="border-radius:10px;overflow:hidden;border:1px solid var(--border);position:relative;background:var(--bg-secondary);">
+                        <div style="aspect-ratio:4/3;overflow:hidden;">
+                            <img src="/uploads/${p.filename}" alt="${p.caption || ''}"
+                                 style="width:100%;height:100%;object-fit:cover;display:block;">
+                        </div>
+                        <div style="padding:8px 10px;">
+                            <p style="font-size:0.8rem;color:var(--text);margin:0 0 2px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                                ${p.caption || '<span style="color:var(--text-muted);font-style:italic;">No caption</span>'}
+                            </p>
+                            <p style="font-size:0.72rem;color:var(--text-muted);margin:0;">
+                                ${p.uploaded_by || 'Admin'} · ${new Date(p.created_at).toLocaleDateString()}
+                            </p>
+                        </div>
+                        <button onclick="deletePhoto(${p.id}, this)"
+                            style="position:absolute;top:6px;right:6px;background:rgba(239,68,68,0.85);
+                                   border:none;color:white;border-radius:6px;padding:3px 8px;
+                                   font-size:0.75rem;cursor:pointer;backdrop-filter:blur(4px);">
+                            🗑 Delete
+                        </button>
+                    </div>`).join('');
+            } catch (e) {
+                grid.innerHTML = `<div style="grid-column:1/-1;color:var(--danger);padding:20px;">Error: ${e.message}</div>`;
+            }
+        }
+
+        async function deletePhoto(id, btn) {
+            if (!confirm('Delete this photo? This cannot be undone.')) return;
+            btn.disabled = true;
+            try {
+                await api.delete(`/api/gallery/${id}`);
+                toast('Photo deleted');
+                renderGallery();
+            } catch (e) { toast(e.message, 'error'); btn.disabled = false; }
+        }
+
+        async function deleteAnnouncement(id, btn) {
+            btn.disabled = true;
+            try {
+                await api.delete(`/api/announcements/${id}`);
+                renderAnnouncements();
+                toast('Announcement deleted');
+            } catch (e) { toast(e.message, 'error'); btn.disabled = false; }
+        }
+
+        // ── Settings ──────────────────────────────────────────────────────
+        async function checkConnection() {
+            const el = document.getElementById('connStatus');
+            try {
+                const h = await api.get('/api/health');
+                el.value = h.db === 'connected'
+                    ? '✅ Connected — Replit PostgreSQL reachable'
+                    : '⚠️ ' + h.db;
+            } catch (e) { el.value = '❌ Cannot reach database: ' + e.message; }
+        }
+
+        // ── Logout ────────────────────────────────────────────────────────
+        async function logout() {
+            api.post('/api/auth/logout').catch(() => {});
+            sessionStorage.clear();
+            window.location.href = 'portal-login.html';
+        }
+
+        // ── Settings display overrides ────────────────────────────────────
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlEl = document.getElementById('connUrl');
+            if (urlEl) urlEl.textContent = 'Replit PostgreSQL (built-in)';
+            const cfgUrl = document.querySelector('[value="https://wsodlskrblifqdkvfvjr.supabase.co"]');
+            if (cfgUrl) cfgUrl.value = window.location.hostname;
+            const prov = document.querySelector('[value="Supabase (PostgreSQL)"]');
+            if (prov) prov.value = 'Replit PostgreSQL (built-in)';
+        });
+
+        // ── Init ──────────────────────────────────────────────────────────
+        checkAdminAuth();
+        updateDashboard().finally(hideSplash);
+    </script>
+</body>
+</html>

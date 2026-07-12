@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff - Sebei College Tegres</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><img src="logo.png" alt="Sebei College Tegres" class="nav-logo"> Sebei College Tegres</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="programs.html">Programs</a></li>
+                <li><a href="staff.html" class="active">Staff</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="dark-mode-toggle" id="darkModeToggle" onclick="toggleDarkMode()" aria-label="Switch to dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Staff</h1>
+            <p>Meet Our Team of Expert Educators</p>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section class="leadership-section">
+        <div class="container">
+            <h2>Leadership Team</h2>
+            <div class="staff-grid">
+                <div class="staff-card">
+                    <div class="staff-avatar">👩‍💼</div>
+                    <h3>Dr. Sarah Johnson</h3>
+                    <p class="position">Principal</p>
+                    <p class="bio">With 20 years of educational leadership experience, Dr. Johnson leads our institution with vision and dedication.</p>
+                </div>
+                <div class="staff-card">
+                    <div class="staff-avatar">👨‍💼</div>
+                    <h3>Mr. James Chen</h3>
+                    <p class="position">Vice Principal - Academic Affairs</p>
+                    <p class="bio">Oversees curriculum development and academic excellence initiatives across all programs.</p>
+                </div>
+                <div class="staff-card">
+                    <div class="staff-avatar">👩‍💼</div>
+                    <h3>Mrs. Maria Garcia</h3>
+                    <p class="position">Vice Principal - Student Affairs</p>
+                    <p class="bio">Dedicated to student welfare, discipline, and co-curricular activities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Section -->
+    <section class="faculty-section">
+        <div class="container">
+            <h2>Faculty Members</h2>
+            
+            <!-- Mathematics Department -->
+            <div class="department">
+                <h3>📐 Mathematics Department</h3>
+                <div class="staff-grid">
+                    <div class="staff-card">
+                        <div class="staff-avatar">👨‍🏫</div>
+                        <h3>Prof. Robert Taylor</h3>
+                        <p class="subject">Advanced Mathematics & Calculus</p>
+                        <p class="bio">PhD in Mathematics, 15+ years teaching experience</p>
+                    </div>
+                    <div class="staff-card">
+                        <div class="staff-avatar">👩‍🏫</div>
+                        <h3>Ms. Lisa Wong</h3>
+                        <p class="subject">Geometry & Algebra</p>
+                        <p class="bio">Master's in Education, passionate about making math fun</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Science Department -->
+            <div class="department">
+                <h3>🔬 Science Department</h3>
+                <div class="staff-grid">
+                    <div class="staff-card">
+                        <div class="staff-avatar">👨‍🏫</div>
+                        <h3>Dr. Michael Patel</h3>
+                        <p class="subject">Physics & Advanced Science</p>
+                        <p class="bio">PhD in Physics, former research scientist</p>
+                    </div>
+                    <div class="staff-card">
+                        <div class="staff-avatar">👩‍🏫</div>
+                        <h3>Ms. Emma Wilson</h3>
+                        <p class="subject">Biology & Environmental Science</p>
+                        <p class="bio">Master's in Environmental Science, field researcher</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Languages Department -->
+            <div class="department">
+                <h3>🌍 Languages Department</h3>
+                <div class="staff-grid">
+                    <div class="staff-card">
+                        <div class="staff-avatar">👨‍🏫</div>
+                        <h3>Mr. Pablo Rodriguez</h3>
+                        <p class="subject">Spanish Language</p>
+                        <p class="bio">Native speaker, certified ESL instructor</p>
+                    </div>
+                    <div class="staff-card">
+                        <div class="staff-avatar">👩‍🏫</div>
+                        <h3>Ms. Yuki Tanaka</h3>
+                        <p class="subject">Japanese & Asian Studies</p>
+                        <p class="bio">Fluent in 4 languages, cultural ambassador</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- English Department -->
+            <div class="department">
+                <h3>📖 English Department</h3>
+                <div class="staff-grid">
+                    <div class="staff-card">
+                        <div class="staff-avatar">👨‍🏫</div>
+                        <h3>Prof. David Anderson</h3>
+                        <p class="subject">Literature & Writing</p>
+                        <p class="bio">Published author, Master's in English Literature</p>
+                    </div>
+                    <div class="staff-card">
+                        <div class="staff-avatar">👩‍🏫</div>
+                        <h3>Ms. Sophie Mitchell</h3>
+                        <p class="subject">Composition & Creative Writing</p>
+                        <p class="bio">Award-winning educator, debate coach</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arts & Sports -->
+            <div class="department">
+                <h3>🎨 Arts & Sports Department</h3>
+                <div class="staff-grid">
+                    <div class="staff-card">
+                        <div class="staff-avatar">👨‍🏫</div>
+                        <h3>Mr. Thomas Green</h3>
+                        <p class="subject">Physical Education & Sports</p>
+                        <p class="bio">Former athletic coach, specializes in team sports</p>
+                    </div>
+                    <div class="staff-card">
+                        <div class="staff-avatar">👩‍🏫</div>
+                        <h3>Ms. Lucia Santos</h3>
+                        <p class="subject">Visual Arts & Design</p>
+                        <p class="bio">Fine artist, experienced in multiple mediums</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Staff -->
+    <section class="support-staff">
+        <div class="container">
+            <h2>Support Services</h2>
+            <div class="support-grid">
+                <div class="support-card">
+                    <h3>🏥 School Nurse</h3>
+                    <p>Ms. Jennifer Lee - Certified School Nurse</p>
+                </div>
+                <div class="support-card">
+                    <h3>🧠 Counselors</h3>
+                    <p>Mr. Alex Brown - Academic & Career Counselor</p>
+                    <p>Ms. Rachel Green - Student Wellness Counselor</p>
+                </div>
+                <div class="support-card">
+                    <h3>📚 Librarian</h3>
+                    <p>Mr. Kevin Davis - Media Specialist</p>
+                </div>
+                <div class="support-card">
+                    <h3>💻 IT Support</h3>
+                    <p>Mr. Marcus Stone - IT Director</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📞 Phone: (555) 123-4567</p>
+                    <p>📧 Email: info@academy.edu</p>
+                    <p>📍 Address: 123 Education Lane, Learning City, LC 12345</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Admissions</a></li>
+                        <li><a href="#">Calendar</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Sebei College Tegres. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js.js"></script>
+</body>
+</html>

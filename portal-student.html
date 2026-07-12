@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Sebei College Tegres</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        body { background: #f1f5f9; }
+        .portal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .portal-header h1 { margin: 0; font-size: 1.2rem; }
+        .portal-header .header-right { display: flex; align-items: center; gap: 12px; }
+        .portal-header .user-name { font-size: 0.875rem; opacity: 0.85; }
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.4);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .logout-btn:hover { background: rgba(255,255,255,0.3); }
+
+        .portal-layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 64px); }
+
+        .sidebar {
+            background: #1e293b;
+            padding: 20px 12px;
+        }
+        .sidebar-menu { list-style: none; }
+        .sidebar-menu li { margin-bottom: 3px; }
+        .sidebar-menu a {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .sidebar-menu a:hover { background: #334155; color: #e2e8f0; }
+        .sidebar-menu a.active { background: #667eea; color: white; }
+
+        .main-content { padding: 28px; }
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+
+        .page-title { font-size: 1.4rem; font-weight: 700; color: #1e293b; margin-bottom: 4px; }
+        .page-subtitle { color: #64748b; font-size: 0.875rem; margin-bottom: 24px; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+        .stat-card .stat-icon { font-size: 2rem; margin-bottom: 8px; }
+        .stat-card .stat-value { font-size: 1.8rem; font-weight: 800; color: #667eea; }
+        .stat-card .stat-label { font-size: 0.75rem; color: #64748b; margin-top: 2px; }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .card-header {
+            padding: 14px 20px;
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: 700;
+            color: #1e293b;
+            background: #f8fafc;
+            font-size: 0.95rem;
+        }
+        .card-body { padding: 20px; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+        thead th { background: #f8fafc; padding: 10px 14px; text-align: left; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; border-bottom: 1px solid #e2e8f0; }
+        tbody td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; color: #1e293b; }
+        tbody tr:hover { background: #f8fafc; }
+        tbody tr:last-child td { border-bottom: none; }
+
+        .badge { padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; display: inline-block; }
+        .badge-green { background: #d1fae5; color: #065f46; }
+        .badge-red { background: #fee2e2; color: #991b1b; }
+        .badge-amber { background: #fef3c7; color: #92400e; }
+        .badge-blue { background: #dbeafe; color: #1e40af; }
+        .badge-purple { background: #ede9fe; color: #5b21b6; }
+
+        .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .profile-field { background: #f8fafc; border-radius: 8px; padding: 14px; }
+        .profile-field .label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 4px; }
+        .profile-field .value { font-size: 0.95rem; font-weight: 600; color: #1e293b; }
+
+        .announcement-item {
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+        }
+        .announcement-item h4 { margin-bottom: 6px; color: #1e293b; }
+        .announcement-item p { color: #64748b; font-size: 0.875rem; }
+        .announcement-item small { color: #94a3b8; }
+
+        @media (max-width: 768px) {
+            .portal-layout { grid-template-columns: 1fr; }
+            .sidebar { display: flex; overflow-x: auto; padding: 10px; }
+            .sidebar-menu { display: flex; gap: 6px; }
+            .profile-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ── Loading Splash ─────────────────────────────────── */
+        #splash {
+            position: fixed; inset: 0;
+            background: #0f172a;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.55s ease, visibility 0.55s ease;
+        }
+        #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .splash-inner { text-align: center; }
+        .splash-logo {
+            width: 150px; height: 150px;
+            object-fit: contain; border-radius: 50%;
+            animation: splashPulse 1.6s ease-in-out infinite;
+            filter: drop-shadow(0 0 28px rgba(102,126,234,0.75));
+            margin-bottom: 24px;
+        }
+        @keyframes splashPulse {
+            0%, 100% { transform: scale(1); }
+            50%       { transform: scale(1.07); }
+        }
+        .splash-title { color: #fff; font-size: 1.55rem; font-weight: 800; margin-bottom: 4px; }
+        .splash-sub   { color: #94a3b8; font-size: 0.875rem; margin-bottom: 28px; }
+        .splash-bar   { width: 200px; height: 4px; background: #1e293b; border-radius: 4px; margin: 0 auto; overflow: hidden; }
+        .splash-fill  {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+            animation: splashLoad 1.3s ease-in-out infinite;
+        }
+        @keyframes splashLoad {
+            0%   { width: 0%;  margin-left: 0%; }
+            50%  { width: 70%; margin-left: 15%; }
+            100% { width: 0%;  margin-left: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Splash -->
+    <div id="splash">
+        <div class="splash-inner">
+            <img src="logo.png" alt="Sebei College Tegres" class="splash-logo">
+            <div class="splash-title">Sebei College Tegres</div>
+            <div class="splash-sub">Loading student portal…</div>
+            <div class="splash-bar"><div class="splash-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="portal-header">
+        <h1>👨‍🎓 Student Portal — Sebei College Tegres</h1>
+        <div class="header-right">
+            <span class="user-name" id="studentName">Loading…</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <div class="portal-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#" onclick="showSection('dashboard', this)" class="active">📊 Dashboard</a></li>
+                <li><a href="#" onclick="showSection('grades', this)">📈 My Grades</a></li>
+                <li><a href="#" onclick="showSection('attendance', this)">📋 Attendance</a></li>
+                <li><a href="#" onclick="showSection('fees', this)">💳 Fee Status</a></li>
+                <li><a href="#" onclick="showSection('announcements', this)">📢 Announcements</a></li>
+                <li><a href="#" onclick="showSection('profile', this)">👤 My Profile</a></li>
+            </ul>
+        </nav>
+
+        <!-- Content -->
+        <main class="main-content">
+
+            <!-- Dashboard -->
+            <div id="dashboard" class="content-section active">
+                <p class="page-title">Welcome back!</p>
+                <p class="page-subtitle">Here's a summary of your academic standing at Sebei College Tegres.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-value" id="gpaDisplay">3.85</div>
+                        <div class="stat-label">Overall GPA</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value">96%</div>
+                        <div class="stat-label">Attendance Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Pending Tasks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💳</div>
+                        <div class="stat-value" style="font-size:1.2rem;">Paid</div>
+                        <div class="stat-label">Fee Status</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">📅 Recent Activity</div>
+                    <div class="card-body">
+                        <table>
+                            <thead><tr><th>Date</th><th>Activity</th><th>Status</th></tr></thead>
+                            <tbody>
+                                <tr><td>July 2, 2026</td><td>Mathematics — End of Term Exam</td><td><span class="badge badge-green">Submitted</span></td></tr>
+                                <tr><td>July 1, 2026</td><td>English Literature Assignment</td><td><span class="badge badge-green">Submitted</span></td></tr>
+                                <tr><td>June 30, 2026</td><td>Physics Lab Report</td><td><span class="badge badge-amber">Pending</span></td></tr>
+                                <tr><td>June 28, 2026</td><td>Science Club Meeting</td><td><span class="badge badge-blue">Attended</span></td></tr>
+                                <tr><td>June 27, 2026</td><td>History Research Project</td><td><span class="badge badge-green">Submitted</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grades -->
+            <div id="grades" class="content-section">
+                <p class="page-title">My Report Cards</p>
+                <p class="page-subtitle">Uganda National CBC — Continuous Assessment + End of Term results</p>
+
+                <div class="card">
+                    <div class="card-header">Term 2 · 2026 — Academic Year Results</div>
+                    <div class="card-body" style="padding:0;">
+                        <table>
+                            <thead>
+                                <tr><th>Subject</th><th>Instructor</th><th>CA /20</th><th>Exam /80</th><th>Total</th><th>Grade</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Mathematics</td><td>Prof. Robert Taylor</td><td>18</td><td>74</td><td><strong>92</strong></td><td><span class="badge badge-green">A</span></td></tr>
+                                <tr><td>Physics</td><td>Dr. Michael Patel</td><td>17</td><td>72</td><td><strong>89</strong></td><td><span class="badge badge-green">A</span></td></tr>
+                                <tr><td>English Literature</td><td>Prof. David Anderson</td><td>19</td><td>75</td><td><strong>94</strong></td><td><span class="badge badge-green">A+</span></td></tr>
+                                <tr><td>History</td><td>Ms. Emma Wilson</td><td>16</td><td>71</td><td><strong>87</strong></td><td><span class="badge badge-blue">B+</span></td></tr>
+                                <tr><td>Spanish</td><td>Mr. Pablo Rodriguez</td><td>18</td><td>73</td><td><strong>91</strong></td><td><span class="badge badge-green">A</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">Term 1 · 2026 — Previous Term</div>
+                    <div class="card-body" style="padding:0;">
+                        <table>
+                            <thead>
+                                <tr><th>Subject</th><th>CA /20</th><th>Exam /80</th><th>Total</th><th>Grade</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Mathematics</td><td>17</td><td>71</td><td><strong>88</strong></td><td><span class="badge badge-green">A</span></td></tr>
+                                <tr><td>Physics</td><td>16</td><td>69</td><td><strong>85</strong></td><td><span class="badge badge-blue">B+</span></td></tr>
+                                <tr><td>English Literature</td><td>18</td><td>72</td><td><strong>90</strong></td><td><span class="badge badge-green">A</span></td></tr>
+                                <tr><td>History</td><td>15</td><td>67</td><td><strong>82</strong></td><td><span class="badge badge-blue">B</span></td></tr>
+                                <tr><td>Spanish</td><td>17</td><td>71</td><td><strong>88</strong></td><td><span class="badge badge-green">A</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance -->
+            <div id="attendance" class="content-section">
+                <p class="page-title">My Attendance</p>
+                <p class="page-subtitle">Daily attendance records for the current academic year</p>
+
+                <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr);">
+                    <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-value">96%</div><div class="stat-label">Overall Rate</div></div>
+                    <div class="stat-card"><div class="stat-icon">🏫</div><div class="stat-value">110</div><div class="stat-label">Days Present</div></div>
+                    <div class="stat-card"><div class="stat-icon">❌</div><div class="stat-value">4</div><div class="stat-label">Days Absent</div></div>
+                    <div class="stat-card"><div class="stat-icon">📄</div><div class="stat-value">2</div><div class="stat-label">Excused</div></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">Recent Attendance Records</div>
+                    <div class="card-body" style="padding:0;">
+                        <table>
+                            <thead><tr><th>Date</th><th>Class / Subject</th><th>Status</th><th>Notes</th></tr></thead>
+                            <tbody>
+                                <tr><td>July 2, 2026</td><td>Mathematics</td><td><span class="badge badge-green">Present</span></td><td>—</td></tr>
+                                <tr><td>July 2, 2026</td><td>English Literature</td><td><span class="badge badge-green">Present</span></td><td>—</td></tr>
+                                <tr><td>July 1, 2026</td><td>Physics</td><td><span class="badge badge-green">Present</span></td><td>—</td></tr>
+                                <tr><td>July 1, 2026</td><td>History</td><td><span class="badge badge-amber">Tardy</span></td><td>Arrived 10 mins late</td></tr>
+                                <tr><td>June 30, 2026</td><td>Spanish</td><td><span class="badge badge-green">Present</span></td><td>—</td></tr>
+                                <tr><td>June 27, 2026</td><td>Mathematics</td><td><span class="badge badge-red">Absent</span></td><td>Sick leave</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fees -->
+            <div id="fees" class="content-section">
+                <p class="page-title">Fee Status</p>
+                <p class="page-subtitle">Your school fee records for the 2025–2026 academic year</p>
+
+                <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-value" style="font-size:1.2rem;">$0</div><div class="stat-label">Amount Due</div></div>
+                    <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-value" style="font-size:1.2rem;">$10,800</div><div class="stat-label">Paid This Year</div></div>
+                    <div class="stat-card"><div class="stat-icon">📅</div><div class="stat-value" style="font-size:1rem;">Aug 31</div><div class="stat-label">Next Due Date</div></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">Payment History</div>
+                    <div class="card-body" style="padding:0;">
+                        <table>
+                            <thead><tr><th>Description</th><th>Amount</th><th>Due Date</th><th>Status</th></tr></thead>
+                            <tbody>
+                                <tr><td>Tuition — Term 1</td><td>$5,000</td><td>Jan 31, 2026</td><td><span class="badge badge-green">Paid</span></td></tr>
+                                <tr><td>Tuition — Term 2</td><td>$5,000</td><td>May 15, 2026</td><td><span class="badge badge-green">Paid</span></td></tr>
+                                <tr><td>Activity Fee</td><td>$500</td><td>Jan 31, 2026</td><td><span class="badge badge-green">Paid</span></td></tr>
+                                <tr><td>Technology Fee</td><td>$300</td><td>Jan 31, 2026</td><td><span class="badge badge-green">Paid</span></td></tr>
+                                <tr><td>Tuition — Term 3</td><td>$5,000</td><td>Aug 31, 2026</td><td><span class="badge badge-amber">Pending</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Announcements -->
+            <div id="announcements" class="content-section">
+                <p class="page-title">Announcements</p>
+                <p class="page-subtitle">Latest notices from Sebei College Tegres</p>
+                <div id="announcementsContent">
+                    <div class="announcement-item">
+                        <h4>📅 End of Term Exams Schedule</h4>
+                        <p>Final examinations begin July 7, 2026. Please review the timetable posted on the notice board.</p>
+                        <small>July 1, 2026 · All Students</small>
+                    </div>
+                    <div class="announcement-item">
+                        <h4>🏆 Science Fair Winners</h4>
+                        <p>Congratulations to all participants of the regional science fair. Results are now available from the academics office.</p>
+                        <small>June 28, 2026 · All Students</small>
+                    </div>
+                    <div class="announcement-item">
+                        <h4>📚 Library Extended Hours</h4>
+                        <p>The school library will be open from 7 AM – 8 PM during the exam period to support student revision.</p>
+                        <small>June 25, 2026 · All Students</small>
+                    </div>
+                    <div class="announcement-item">
+                        <h4>💳 Term 3 Fee Reminder</h4>
+                        <p>Term 3 fees are due by August 31, 2026. Contact the bursar's office for payment plans.</p>
+                        <small>June 20, 2026 · All Students</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile -->
+            <div id="profile" class="content-section">
+                <p class="page-title">My Profile</p>
+                <p class="page-subtitle">Your registered student information</p>
+
+                <div class="card">
+                    <div class="card-header">Personal Information</div>
+                    <div class="card-body">
+                        <div class="profile-grid">
+                            <div class="profile-field"><div class="label">Full Name</div><div class="value" id="profileName">—</div></div>
+                            <div class="profile-field"><div class="label">Student ID</div><div class="value">SCT-2026-001</div></div>
+                            <div class="profile-field"><div class="label">Email</div><div class="value" id="profileEmail">—</div></div>
+                            <div class="profile-field"><div class="label">Class</div><div class="value">Senior 5 (S5-A)</div></div>
+                            <div class="profile-field"><div class="label">Academic Year</div><div class="value">2025–2026</div></div>
+                            <div class="profile-field"><div class="label">Status</div><div class="value"><span class="badge badge-green">Active</span></div></div>
+                            <div class="profile-field"><div class="label">Institution</div><div class="value">Sebei College Tegres</div></div>
+                            <div class="profile-field"><div class="label">Location</div><div class="value">Tegres, Kapchorwa, Uganda</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">Emergency Contact</div>
+                    <div class="card-body">
+                        <div class="profile-grid">
+                            <div class="profile-field"><div class="label">Contact Name</div><div class="value">Parent / Guardian</div></div>
+                            <div class="profile-field"><div class="label">Phone</div><div class="value">(555) 987-6543</div></div>
+                            <div class="profile-field"><div class="label">Email</div><div class="value">parent@email.com</div></div>
+                            <div class="profile-field"><div class="label">Relationship</div><div class="value">Parent</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Auth check
+        const username = sessionStorage.getItem('username') || 'Student';
+        document.getElementById('studentName').textContent = username;
+        document.getElementById('profileName').textContent = username;
+        document.getElementById('profileEmail').textContent = username;
+
+        if (sessionStorage.getItem('isLoggedIn') !== 'true' || sessionStorage.getItem('userType') !== 'student') {
+            window.location.href = 'portal-login.html';
+        }
+
+        function showSection(id, linkEl) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));
+            if (linkEl) linkEl.classList.add('active');
+        }
+
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = 'portal-login.html';
+        }
+
+        function hideSplash() {
+            const el = document.getElementById('splash');
+            if (el) el.classList.add('hidden');
+        }
+        window.addEventListener('DOMContentLoaded', () => setTimeout(hideSplash, 1100));
+    </script>
+</body>
+</html>

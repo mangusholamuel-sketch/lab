@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Sebei College Tegres</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><img src="logo.png" alt="Sebei College Tegres" class="nav-logo"> Sebei College Tegres</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="programs.html">Programs</a></li>
+                <li><a href="staff.html">Staff</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="dark-mode-toggle" id="darkModeToggle" onclick="toggleDarkMode()" aria-label="Switch to dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>About Sebei College Tegres</h1>
+            <p>Committed to Excellence in Education Since 2000</p>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="container">
+            <div class="mission-content">
+                <div class="mission-text">
+                    <h2>Our Mission</h2>
+                    <p>At Sebei College Tegres, we are dedicated to providing students with a comprehensive, world-class education that prepares them for success in higher education and beyond. We believe in fostering critical thinking, creativity, and character development in a supportive and inclusive environment.</p>
+                </div>
+                <div class="mission-icon">
+                    <h1>🎯</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section class="vision-section">
+        <div class="container">
+            <div class="vision-content">
+                <div class="vision-icon">
+                    <h1>🌟</h1>
+                </div>
+                <div class="vision-text">
+                    <h2>Our Vision</h2>
+                    <p>To be a leading educational institution recognized for academic excellence, innovation, and the development of responsible global citizens who contribute positively to society.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="container">
+            <h2>Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <h3>🔬 Excellence</h3>
+                    <p>We strive for the highest standards in everything we do, pushing boundaries and inspiring continuous improvement.</p>
+                </div>
+                <div class="value-card">
+                    <h3>🤝 Integrity</h3>
+                    <p>We maintain honesty, transparency, and ethical conduct in all our dealings with students, staff, and families.</p>
+                </div>
+                <div class="value-card">
+                    <h3>💡 Innovation</h3>
+                    <p>We embrace new ideas and modern teaching methodologies to enhance the learning experience for all students.</p>
+                </div>
+                <div class="value-card">
+                    <h3>🌍 Inclusivity</h3>
+                    <p>We celebrate diversity and create an environment where every student feels valued and supported.</p>
+                </div>
+                <div class="value-card">
+                    <h3>🚀 Empowerment</h3>
+                    <p>We empower students to believe in themselves and achieve their full potential in academics and beyond.</p>
+                </div>
+                <div class="value-card">
+                    <h3>🎓 Lifelong Learning</h3>
+                    <p>We foster a love of learning that extends far beyond the classroom and into every aspect of life.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="history-section">
+        <div class="container">
+            <h2>Our History</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>2000</h3>
+                    <p>Sebei College Tegres is founded with a vision to transform education.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>2005</h3>
+                    <p>First graduation class produces 100% college acceptance rate.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>2010</h3>
+                    <p>Expansion to new campus with state-of-the-art facilities and laboratories.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>2015</h3>
+                    <p>Introduction of advanced STEM programs and international exchange initiatives.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>2020</h3>
+                    <p>Successfully adapted to digital learning during challenging times.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>2026</h3>
+                    <p>Celebrates 26 years of academic excellence and student achievement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+        <div class="container">
+            <h2>By the Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>5000+</h3>
+                    <p>Students Graduated</p>
+                </div>
+                <div class="stat-card">
+                    <h3>95%</h3>
+                    <p>College Acceptance Rate</p>
+                </div>
+                <div class="stat-card">
+                    <h3>50+</h3>
+                    <p>Expert Faculty Members</p>
+                </div>
+                <div class="stat-card">
+                    <h3>25</h3>
+                    <p>Years of Excellence</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section class="gallery-section">
+        <div class="container">
+            <h2 class="gallery-heading">Photo Gallery</h2>
+            <p class="gallery-subheading">Life at Sebei College Tegres</p>
+            <div class="gallery-grid" id="galleryGrid">
+                <div class="gallery-loading">
+                    <div class="gallery-spinner"></div>
+                    <p>Loading gallery…</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" onclick="closeLightbox()">
+        <button class="lb-close" onclick="closeLightbox()">✕</button>
+        <button class="lb-prev" onclick="lbNav(-1, event)">&#8249;</button>
+        <button class="lb-next" onclick="lbNav(+1, event)">&#8250;</button>
+        <div class="lb-inner">
+            <img id="lbImg" src="" alt="">
+            <p id="lbCaption"></p>
+        </div>
+    </div>
+
+    <style>
+        /* ── Gallery section ── */
+        .gallery-section {
+            padding: 70px 0;
+            background: #f8fafc;
+        }
+        .gallery-heading {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        .gallery-subheading {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 40px;
+            font-size: 1rem;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px;
+        }
+        .gallery-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            background: #e2e8f0;
+        }
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .gallery-card:hover img { transform: scale(1.06); }
+        .gallery-card .gc-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 55%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: flex-end;
+            padding: 12px;
+        }
+        .gallery-card:hover .gc-overlay { opacity: 1; }
+        .gallery-card .gc-overlay p {
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0;
+            line-height: 1.3;
+        }
+        .gallery-empty {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 60px 20px;
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+        .gallery-empty span { display: block; font-size: 3rem; margin-bottom: 12px; }
+        .gallery-loading {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 60px 20px;
+            color: #94a3b8;
+        }
+        .gallery-spinner {
+            width: 36px; height: 36px;
+            border: 3px solid #e2e8f0;
+            border-top-color: #667eea;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 14px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── Lightbox ── */
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.92);
+            z-index: 9000;
+            align-items: center;
+            justify-content: center;
+        }
+        #lightbox.open { display: flex; }
+        .lb-inner { max-width: 90vw; max-height: 90vh; text-align: center; }
+        .lb-inner img {
+            max-width: 90vw;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+        }
+        .lb-inner p { color: #cbd5e1; font-size: 0.9rem; margin-top: 12px; }
+        .lb-close, .lb-prev, .lb-next {
+            position: fixed;
+            background: rgba(255,255,255,0.12);
+            border: none;
+            color: white;
+            font-size: 1.6rem;
+            cursor: pointer;
+            border-radius: 50%;
+            width: 44px; height: 44px;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s;
+            z-index: 9001;
+        }
+        .lb-close:hover, .lb-prev:hover, .lb-next:hover { background: rgba(255,255,255,0.25); }
+        .lb-close { top: 18px; right: 18px; font-size: 1.1rem; }
+        .lb-prev  { left: 18px; top: 50%; transform: translateY(-50%); font-size: 2rem; }
+        .lb-next  { right: 18px; top: 50%; transform: translateY(-50%); font-size: 2rem; }
+
+        @media (max-width: 600px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        }
+    </style>
+
+    <script>
+        let _galleryItems = [];
+        let _lbIndex     = 0;
+
+        async function loadGallery() {
+            const grid = document.getElementById('galleryGrid');
+            try {
+                const photos = await fetch('/api/gallery').then(r => r.json());
+                _galleryItems = photos;
+                if (!photos.length) {
+                    grid.innerHTML = '<div class="gallery-empty"><span>📷</span>No photos yet — check back soon!</div>';
+                    return;
+                }
+                grid.innerHTML = photos.map((p, i) => `
+                    <div class="gallery-card" onclick="openLightbox(${i})">
+                        <img src="/uploads/${p.filename}" alt="${p.caption || 'Gallery photo'}" loading="lazy">
+                        <div class="gc-overlay"><p>${p.caption || ''}</p></div>
+                    </div>`).join('');
+            } catch (e) {
+                grid.innerHTML = '<div class="gallery-empty"><span>⚠️</span>Could not load gallery.</div>';
+            }
+        }
+
+        function openLightbox(i) {
+            _lbIndex = i;
+            showLightboxItem(i);
+            document.getElementById('lightbox').classList.add('open');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+        }
+
+        function showLightboxItem(i) {
+            const p = _galleryItems[i];
+            document.getElementById('lbImg').src = `/uploads/${p.filename}`;
+            document.getElementById('lbCaption').textContent = p.caption || '';
+        }
+
+        function lbNav(dir, e) {
+            e.stopPropagation();
+            _lbIndex = (_lbIndex + dir + _galleryItems.length) % _galleryItems.length;
+            showLightboxItem(_lbIndex);
+        }
+
+        document.addEventListener('keydown', e => {
+            if (!document.getElementById('lightbox').classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft')  lbNav(-1, e);
+            if (e.key === 'ArrowRight') lbNav(+1, e);
+        });
+
+        loadGallery();
+    </script>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📞 Phone: (555) 123-4567</p>
+                    <p>📧 Email: info@academy.edu</p>
+                    <p>📍 Address: 123 Education Lane, Learning City, LC 12345</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Admissions</a></li>
+                        <li><a href="#">Calendar</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Sebei College Tegres. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js.js"></script>
+</body>
+</html>

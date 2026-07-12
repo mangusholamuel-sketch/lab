@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Sebei College Tegres</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><img src="logo.png" alt="Sebei College Tegres" class="nav-logo"> Sebei College Tegres</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="programs.html">Programs</a></li>
+                <li><a href="staff.html">Staff</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            <button class="dark-mode-toggle" id="darkModeToggle" onclick="toggleDarkMode()" aria-label="Switch to dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>We'd Love to Hear From You</p>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="contact-info-section">
+        <div class="container">
+            <div class="contact-info-grid">
+                <div class="contact-info-card">
+                    <h3>📍 Address</h3>
+                    <p>Sebei College Tegres</p>
+                    <p>123 Education Lane</p>
+                    <p>Learning City, LC 12345</p>
+                    <p>Country: Exampleland</p>
+                </div>
+                <div class="contact-info-card">
+                    <h3>📞 Phone</h3>
+                    <p>Main Office: (555) 123-4567</p>
+                    <p>Admissions: (555) 123-4568</p>
+                    <p>Fax: (555) 123-4569</p>
+                    <p>Emergency: (555) 123-4570</p>
+                </div>
+                <div class="contact-info-card">
+                    <h3>📧 Email</h3>
+                    <p>General: info@academy.edu</p>
+                    <p>Admissions: admissions@academy.edu</p>
+                    <p>Academics: academics@academy.edu</p>
+                    <p>Support: support@academy.edu</p>
+                </div>
+                <div class="contact-info-card">
+                    <h3>🕐 Office Hours</h3>
+                    <p>Monday - Friday: 7:30 AM - 4:30 PM</p>
+                    <p>Saturday: 8:00 AM - 1:00 PM</p>
+                    <p>Sunday: Closed</p>
+                    <p>Holidays: Closed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-form-section">
+        <div class="container">
+            <h2>Send us a Message</h2>
+            <div class="form-container">
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="admissions">Admissions Inquiry</option>
+                                <option value="academic">Academic Information</option>
+                                <option value="event">Event Information</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-grade">Student Grade Level (if applicable)</label>
+                            <select id="student-grade" name="student-grade">
+                                <option value="">Select grade</option>
+                                <option value="primary">Primary (1-6)</option>
+                                <option value="secondary">Secondary (7-10)</option>
+                                <option value="advanced">Advanced (11-12)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="6" required></textarea>
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="newsletter" name="newsletter">
+                        <label for="newsletter">Subscribe to our newsletter for updates and news</label>
+                    </div>
+
+                    <button type="submit" class="cta-btn">Send Message</button>
+                </form>
+
+                <div id="formMessage" class="form-message" style="display: none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section class="departments-section">
+        <div class="container">
+            <h2>Department Contacts</h2>
+            <div class="departments-grid">
+                <div class="department-card">
+                    <h3>📚 Admissions Office</h3>
+                    <p>Email: admissions@academy.edu</p>
+                    <p>Phone: (555) 123-4568</p>
+                    <p>Hours: Mon-Fri 8:00 AM - 3:00 PM</p>
+                </div>
+                <div class="department-card">
+                    <h3>🎓 Academic Department</h3>
+                    <p>Email: academics@academy.edu</p>
+                    <p>Phone: (555) 123-4571</p>
+                    <p>Hours: Mon-Fri 7:30 AM - 4:00 PM</p>
+                </div>
+                <div class="department-card">
+                    <h3>🏥 Health & Wellness</h3>
+                    <p>Email: health@academy.edu</p>
+                    <p>Phone: (555) 123-4572</p>
+                    <p>Hours: Mon-Fri 8:00 AM - 2:30 PM</p>
+                </div>
+                <div class="department-card">
+                    <h3>🎨 Student Activities</h3>
+                    <p>Email: activities@academy.edu</p>
+                    <p>Phone: (555) 123-4573</p>
+                    <p>Hours: Mon-Fri 8:00 AM - 4:30 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section (Placeholder) -->
+    <section class="map-section">
+        <div class="container">
+            <h2>Find Us</h2>
+            <div class="map-placeholder">
+                <p>📍 Our location on Google Maps</p>
+                <p style="font-size: 0.9rem; color: #666;">Interactive map would be embedded here</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📞 Phone: (555) 123-4567</p>
+                    <p>📧 Email: info@academy.edu</p>
+                    <p>📍 Address: 123 Education Lane, Learning City, LC 12345</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Admissions</a></li>
+                        <li><a href="#">Calendar</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Sebei College Tegres. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission handler
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formMessage = document.getElementById('formMessage');
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            // Simulate form submission
+            formMessage.style.display = 'block';
+            formMessage.textContent = `Thank you, ${name}! Your message has been sent successfully. We'll get back to you at ${email} soon.`;
+            formMessage.style.color = 'green';
+            
+            // Reset form
+            this.reset();
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+    <script src="js.js"></script>
+</body>
+</html>
